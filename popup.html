@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #475569;
+      --sub: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --spotify: #1db954;
+      --spotify-dark: #169c46;
+      --sec-bg: #e2e8f0;
+      --sec-text: #334155;
+      --sec-hover: #cbd5e1;
+      --status-bg: #eef2ff;
+      --status-text: #3730a3;
+      --status-border: #c7d2fe;
+      --input-bg: #ffffff;
+      --input-border: #cbd5e1;
+      --tab-bg: #e2e8f0;
+      --row-hover: #f1f5f9;
+    }
+
+    body.dark {
+      --bg: #0b0f19;
+      --card: #141a29;
+      --border: #263045;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --sub: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --sec-bg: #1e293b;
+      --sec-text: #e2e8f0;
+      --sec-hover: #334155;
+      --status-bg: #1e1b4b;
+      --status-text: #c7d2fe;
+      --status-border: #3730a3;
+      --input-bg: #0f172a;
+      --input-border: #334155;
+      --tab-bg: #141a29;
+      --row-hover: #1e293b;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      width: 372px;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 0;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+
+    .badge {
+      font-size: 11px;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    body.dark .badge { background: #14532d; color: #bbf7d0; }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--tab-bg);
+      padding: 4px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 6px 6px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #ffffff; }
+    .tab-btn#tabMusicBtn.active { background: var(--spotify); color: #ffffff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+
+    input[type="number"], input[type="file"], input[type="text"], select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 9px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--spotify); cursor: pointer; }
+
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+
+    button {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-start { background: var(--accent); color: white; }
+    .btn-start:hover { background: var(--accent-hover); }
+    .btn-stop { background: #dc2626; color: white; margin-top: 6px; }
+    .btn-stop:hover { background: #b91c1c; }
+    .btn-sec { background: var(--sec-bg); color: var(--sec-text); font-size: 12px; padding: 6px; margin-top: 4px; }
+    .btn-sec:hover { background: var(--sec-hover); }
+
+    .status {
+      font-size: 12px;
+      padding: 8px;
+      border-radius: 6px;
+      background: var(--status-bg);
+      color: var(--status-text);
+      border: 1px solid var(--status-border);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .sub-info { font-size: 11px; color: var(--sub); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: 11px; text-decoration: underline; cursor: pointer; width: auto; padding: 0; font-weight: normal; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+
+    /* --- SPOTIFY-STYLE MUSIC UI --- */
+    .sp-search-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .sp-search-wrap input {
+      padding-left: 28px;
+      padding-right: 26px;
+      border-radius: 20px;
+      margin-bottom: 0;
+    }
+    .sp-search-icon {
+      position: absolute;
+      left: 9px;
+      top: 7px;
+      font-size: 12px;
+      opacity: 0.7;
+    }
+    .sp-clear-search {
+      position: absolute;
+      right: 8px;
+      top: 5px;
+      background: none;
+      border: none;
+      color: var(--sub);
+      width: auto;
+      padding: 2px 4px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .genre-pills {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .pill-chip {
+      flex: 0 0 auto;
+      width: auto;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--sec-bg);
+      color: var(--sec-text);
+      border: 1px solid transparent;
+    }
+    .pill-chip.active {
+      background: var(--spotify);
+      color: #ffffff;
+    }
+
+    .track-list {
+      max-height: 195px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+    }
+    .track-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .track-item:last-child { border-bottom: none; }
+    .track-item:hover { background: var(--row-hover); }
+    .track-item.playing { background: rgba(29, 185, 84, 0.14); }
+
+    .track-art {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .track-meta { flex: 1; min-width: 0; }
+    .track-title {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .track-item.playing .track-title { color: var(--spotify); }
+    .track-sub {
+      font-size: 10.5px;
+      color: var(--sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-dur { font-size: 10.5px; color: var(--sub); margin-right: 2px; }
+    .fav-btn {
+      width: auto;
+      padding: 2px 5px;
+      background: none;
+      border: none;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .fav-btn.liked { color: #ef4444; }
+
+    .sp-player-bar {
+      background: linear-gradient(135deg, #18181b, #09090b);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      border: 1px solid #27272a;
+    }
+    .sp-now-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .sp-ctrl-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sp-cbtn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      padding: 0;
+      background: #27272a;
+      color: #e4e4e7;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-cbtn.active-mode { color: var(--spotify); border: 1px solid var(--spotify); }
+    .sp-play-main {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      padding: 0;
+      background: var(--spotify);
+      color: #000;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sp-play-main:hover { background: #1ed760; }
+
+    .sp-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h2><span>AINS Auto Rekod v35</span></h2>
+    <div class="top-actions">
+      <span class="badge" id="totalCount">1000 rekod</span>
+      <button class="icon-btn" id="quickDarkBtn" title="Tukar Mod Gelap / Cerah">🌙</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabMainBtn" type="button">📋 Utama</button>
+    <button class="tab-btn" id="tabMusicBtn" type="button">🎵 Muzik (26+)</button>
+    <button class="tab-btn" id="tabSettingsBtn" type="button">⚙️ Tetapan</button>
+  </div>
+
+  <!-- TAB 1: UTAMA -->
+  <div class="panel active" id="panelMain">
+    <div class="card">
+      <label>Muat Naik Fail CSV Baharu (Boleh Edit di Excel):</label>
+      <input type="file" id="csvFile" accept=".csv">
+      <div class="row">
+        <button class="btn-sec" id="btnTemplate" type="button">Muat Turun Template CSV</button>
+        <button class="btn-sec" id="btnReset" type="button">Set Semula (1000 Asal)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>Mula Baris Ke-:</label>
+          <input type="number" id="startIdx" value="1" min="1">
+        </div>
+        <div>
+          <label>Tunggu (Saat):</label>
+          <input type="number" id="waitSec" value="180" min="10">
+        </div>
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-weight:normal; cursor:pointer; margin-bottom:4px;">
+        <input type="checkbox" id="skipDup" checked> Langkau tajuk yang sudah ada (Anti-Duplikasi)
+      </label>
+      <div class="sub-info">
+        <span id="dupCountInfo">Rekod sejarah dilindungi: 0</span>
+        <button class="link-btn" id="btnClearHistory" type="button">Kosongkan Sejarah</button>
+      </div>
+      <button class="btn-start" id="btnStart" type="button">▶ Mula Hantar Rekod</button>
+      <button class="btn-stop" id="btnStop" type="button">■ Berhenti</button>
+    </div>
+
+    <div class="status" id="statusBox">Sedia. Buka portal AINS dan tekan Mula.</div>
+  </div>
+
+  <!-- TAB 2: PEMAIN MUZIK GAYA SPOTIFY + CARIAN + UPLOAD MP3 -->
+  <div class="panel" id="panelMusic">
+    <div class="card" style="padding:8px;">
+      <div class="sp-search-wrap">
+        <span class="sp-search-icon">🔍</span>
+        <input type="text" id="musicSearchInput" placeholder="Cari lagu, artis, atau suasana...">
+        <button type="button" class="sp-clear-search" id="clearMusicSearch">✕</button>
+      </div>
+
+      <div class="genre-pills" id="genrePills">
+        <button type="button" class="pill-chip active" data-genre="Semua">Semua (26)</button>
+        <button type="button" class="pill-chip" data-genre="Fav">❤️ Kegemaran</button>
+        <button type="button" class="pill-chip" data-genre="Lo-Fi">🎧 Lo-Fi</button>
+        <button type="button" class="pill-chip" data-genre="Melayu">🎶 Melayu</button>
+        <button type="button" class="pill-chip" data-genre="Piano">🎹 Piano</button>
+        <button type="button" class="pill-chip" data-genre="Jazz">🎷 Jazz</button>
+        <button type="button" class="pill-chip" data-genre="Alam">🌊 Alam</button>
+        <button type="button" class="pill-chip" data-genre="Klasik">🎻 Klasik</button>
+        <button type="button" class="pill-chip" data-genre="Synth">🌌 Synth</button>
+      </div>
+
+      <div class="track-list" id="trackListBox"></div>
+
+      <!-- Mini Player Bar ala Spotify -->
+      <div class="sp-player-bar">
+        <div class="sp-now-row">
+          <div class="track-art" id="npArt" style="background:linear-gradient(135deg,#1db954,#191414);">🎧</div>
+          <div class="track-meta">
+            <div class="track-title" id="npTitle" style="color:#fff;">Malam Lo-Fi Kuala Lumpur</div>
+            <div class="track-sub" id="npArtist" style="color:#a1a1aa;">Studio Santai MY • Sedia</div>
+          </div>
+          <button type="button" class="fav-btn" id="npFavBtn" title="Simpan Kegemaran">♡</button>
+        </div>
+
+        <div class="sp-ctrl-btns">
+          <button type="button" class="sp-cbtn" id="btnShuffle" title="Rawak (Shuffle)">🔀</button>
+          <button type="button" class="sp-cbtn" id="btnPrevTrack" title="Lagu Sebelum">⏮</button>
+          <button type="button" class="sp-play-main" id="btnPlayPause" title="Main / Jeda">▶</button>
+          <button type="button" class="sp-cbtn" id="btnNextTrack" title="Lagu Seterusnya">⏭</button>
+          <button type="button" class="sp-cbtn active-mode" id="btnAutoNext" title="Auto-Main Lagu Seterusnya">🔁</button>
+        </div>
+
+        <div class="sp-vol-row">
+          <span>🔉</span>
+          <input type="range" id="musicVolume" min="5" max="100" value="45">
+          <span id="volLabel" style="min-width:30px;text-align:right;">45%</span>
+        </div>
+      </div>
+
+      <div style="margin-top:8px; display:flex; gap:6px; align-items:center;">
+        <label for="mp3Upload" class="btn-sec" style="margin:0; text-align:center; cursor:pointer; flex:1;">➕ Tambah Lagu MP3 / Audio Sendiri</label>
+        <input type="file" id="mp3Upload" accept="audio/*" multiple style="display:none;">
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: TETAPAN -->
+  <div class="panel" id="panelSettings">
+    <div class="card">
+      <div class="card-title"><span>🎨 Penampilan & Mod Gelap</span></div>
+      <label class="toggle-row">
+        <span>Mod Gelap Sambungan (Popup)</span>
+        <input type="checkbox" id="optDarkMode">
+      </label>
+      <label class="toggle-row">
+        <span>Mod Gelap Halaman Portal AINS</span>
+        <input type="checkbox" id="optDarkPortal">
+      </label>
+      <label class="toggle-row">
+        <span>Terus main muzik di tab AINS bila popup ditutup</span>
+        <input type="checkbox" id="optBgTabMusic" checked>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⚡ Tetapan Automasi</span></div>
+      <label for="optDefaultStar">Penarafan Bintang Lalai:</label>
+      <select id="optDefaultStar">
+        <option value="5">⭐⭐⭐⭐⭐ (5 Bintang - Terbaik!)</option>
+        <option value="4">⭐⭐⭐⭐ (4 Bintang - Sangat Baik)</option>
+        <option value="3">⭐⭐⭐ (3 Bintang - Baik)</option>
+      </select>
+    </div>
+  </div>
+
+  <script src="default_data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
